@@ -14,6 +14,7 @@ import ChartPanel from "./components/ChartPanel";
 import DataTable from "./components/DataTable";
 import DatasetModal from "./components/DatasetModal";
 import SqlViewer from "./components/SqlViewer";
+import { apiUrl } from "./lib/api";
 
 const FALLBACK_EXAMPLES = [
   {
@@ -66,7 +67,10 @@ export default function App() {
 
   const refreshMetadata = useCallback(async () => {
     try {
-      const [hResp, eResp] = await Promise.all([fetch("/api/health"), fetch("/api/examples")]);
+      const [hResp, eResp] = await Promise.all([
+        fetch(apiUrl("/api/health")),
+        fetch(apiUrl("/api/examples")),
+      ]);
       if (hResp.ok) {
         setHealth(await hResp.json());
       }
@@ -94,7 +98,7 @@ export default function App() {
     setNotice(null);
 
     try {
-      const resp = await fetch("/api/query", {
+      const resp = await fetch(apiUrl("/api/query"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: trimmed }),
@@ -126,7 +130,7 @@ export default function App() {
     setError(null);
     try {
       const clearAll = !health?.is_custom_dataset && health?.storage_backend === "supabase_postgres";
-      const resp = await fetch(`/api/datasets/active${clearAll ? "?clear_default=true" : ""}`, {
+      const resp = await fetch(apiUrl(`/api/datasets/active${clearAll ? "?clear_default=true" : ""}`), {
         method: "DELETE",
       });
       const payload = await resp.json();

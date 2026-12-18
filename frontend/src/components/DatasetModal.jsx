@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import { AlertCircle, FileSpreadsheet, FolderOpen, Loader2, Trash2, UploadCloud, X } from "lucide-react";
+import { apiUrl } from "../lib/api";
 
 export default function DatasetModal({ open, onClose, onUploaded, storageBackend, hasActiveCustom }) {
   const [files, setFiles] = useState([]);
@@ -51,7 +52,7 @@ export default function DatasetModal({ open, onClose, onUploaded, storageBackend
         formData.append("dataset_name", datasetName.trim());
       }
 
-      const resp = await fetch("/api/datasets/upload", {
+      const resp = await fetch(apiUrl("/api/datasets/upload"), {
         method: "POST",
         body: formData,
       });
