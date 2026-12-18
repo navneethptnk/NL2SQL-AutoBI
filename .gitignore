@@ -1,0 +1,15 @@
+.env
+frontend/.env
+olist.db
+*.db
+*.db-wal
+*.db-shm
+backend_storage/
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+.venv/
+venv/
